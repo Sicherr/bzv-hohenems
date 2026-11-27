@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="de-AT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Anmeldung – Website-Prototyp</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("bzv-theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
+<style>
+.gate{min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:var(--ground)}
+.gate__card{width:100%;max-width:420px;display:flex;flex-direction:column;gap:16px;padding:36px 32px;border-radius:28px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow-lg)}
+.gate__card h1{margin:0;font-size:clamp(32px,6vw,42px);line-height:1.05}
+.gate__card p{margin:0}
+.gate__card label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+.gate__card input{font:inherit;font-weight:400;min-height:48px;padding:0 16px;border-radius:14px;border:1px solid var(--line-strong);background:var(--light);color:var(--ink)}
+.gate__card input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.gate__err{min-height:1.4em;color:var(--warn);font-size:14px;font-weight:600}
+.gate__card .btn{justify-content:center}
+.gate__note{font-size:13px;color:var(--ink-3)}
+</style>
+</head>
+<body>
+<main class="gate" id="gate" hidden>
+  <form class="gate__card" id="gate-form">
+    <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><ellipse cx="24" cy="28" rx="8.5" ry="11" fill="#E2B04F"/><path d="M16.2 24h15.6M15.6 29h16.8M16.6 34h14.8" stroke="#1B1813" stroke-width="1.8"/><ellipse cx="24" cy="28" rx="8.5" ry="11" fill="none" stroke="#1B1813" stroke-width="1.8"/><circle cx="24" cy="15" r="4.2" fill="#1B1813"/><path d="M21.5 11.5 18 6.5M26.5 11.5 30 6.5" stroke="#1B1813" stroke-width="1.8" stroke-linecap="round"/><path d="M16 22c-6-1-10-5-9-9 3.5-1 8 2.5 9.5 7.5M32 22c6-1 10-5 9-9-3.5-1-8 2.5-9.5 7.5" fill="#FBF8F2" stroke="#1B1813" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    <p class="kicker">Website-Prototyp</p>
+    <h1>Bienenzuchtverein <em>Hohenems</em></h1>
+    <p>Dieser Entwurf ist nicht öffentlich. Bitte melden Sie sich an.</p>
+    <label>Benutzername<input name="u" autocomplete="username" autocapitalize="off" spellcheck="false" required></label>
+    <label>Passwort<input name="p" type="password" autocomplete="current-password" required></label>
+    <p class="gate__err" id="gate-err" role="alert"></p>
+    <button class="btn btn--primary btn--lg" type="submit">Anmelden</button>
+    <p class="gate__note">Die Anmeldung bleibt in diesem Browser gespeichert.</p>
+  </form>
+</main>
+<noscript><p style="padding:24px">Für diesen Prototyp muss JavaScript aktiviert sein.</p></noscript>
+<script>
+(async () => {
+  const P = {"iv":"P/WgxjlrQGTY0eyL","ct":"mt5hQyo3X204iruygL57/wMvlCkMoKHzAw6zin14jpzPEK0UL1HuerRFum+QU8GnfDxlGGXfgS73v0BAEUmS7rXiC+kBV3GHunqVSl0J/Tv04vPdcx1UBhPxJCHMAV2zyUIDOEKgiJ3li1+bhYA4zsuROzDydfUbtFBv5UfOArsDg7jQa60XpUYje5P8qoPf1pjUGaFsZoFbHWUE9s3fGj48IcScfmMW4Yw8GIe7vs8xdQMrloQwoGefMsJTbTI8xIQlUScm2bhsOAbVZC8/N/iotRIfREd7W364Eb5e6hIcPyByniZRo8oyGpUWYeCs4gGbD7jUeVHXxYtb4PlA+QfxdDn1vHSUphjzO0RkVG05DPf01JNPEOz+QFBYeo4+BAIMrM6ix4sf7baQsl94sCjCjqsFG+8seI3/7mIE7V60M4+BoHRh/auCiEDVneC1z17Liy5qV9dTr2woRZDjSPsNKjCWoD29YIqlEd4BBa5LicLrAytIc5nC+RyrJm3e9JuxELsKDtQnYWgbYm/RkaACwtVqj48ITyXz8H2HBOMN4uD1tLToehqSrl7Ea2GWi/fcSw6fvd8pp4NiKLGXZClc7Zv5/OfuyVCkXlKRBtwpbs+Zie3+7Kqo7vo2zCL0jJGDLbLAlR4YLCriaIwEfBLon+qGi3Dy/44AfXJ2l9vIjA==","salt":"6rwsXJrjytX6cjFnSXzuIQ==","it":600000};
+  const b = (x) => Uint8Array.from(atob(x), (c) => c.charCodeAt(0));
+  const e = (a) => btoa(String.fromCharCode(...new Uint8Array(a)));
+  const gate = document.getElementById("gate"), form = document.getElementById("gate-form"), err = document.getElementById("gate-err"), btn = form.querySelector("button");
+  async function decrypt(raw) {
+    const k = await crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]);
+    return new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: b(P.iv) }, k, b(P.ct)));
+  }
+  // Erst ersetzen, wenn die Anmeldeseite fertig geparst ist – sonst hängt document.write nur an
+  function show(html) {
+    const swap = () => { document.open(); document.write(html); document.close(); };
+    if (document.readyState === "loading") addEventListener("DOMContentLoaded", () => setTimeout(swap), { once: true });
+    else swap();
+  }
+  let saved = null;
+  try { saved = localStorage.getItem("bzv-key"); } catch {}
+  if (saved && window.crypto?.subtle) {
+    try { show(await decrypt(b(saved))); return; } catch { try { localStorage.removeItem("bzv-key"); } catch {} }
+  }
+  gate.hidden = false;
+  if (!window.crypto?.subtle) { err.textContent = "Dieser Browser unterstützt die Anmeldung nicht. Bitte einen aktuellen Browser verwenden."; btn.disabled = true; return; }
+  form.u.focus();
+  form.addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    err.textContent = ""; btn.disabled = true; btn.textContent = "Wird geprüft …";
+    try {
+      const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(form.u.value.trim() + "\u0000" + form.p.value), "PBKDF2", false, ["deriveBits"]);
+      const raw = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: b(P.salt), iterations: P.it }, base, 256);
+      const html = await decrypt(raw);
+      try { localStorage.setItem("bzv-key", e(raw)); } catch {}
+      show(html);
+    } catch {
+      err.textContent = "Benutzername oder Passwort ist falsch.";
+      btn.disabled = false; btn.textContent = "Anmelden"; form.p.select();
+    }
+  });
+})();
+</script>
+</body>
+</html>
