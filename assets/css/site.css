@@ -40,6 +40,8 @@
   --shadow: 0 1px 2px rgb(94 68 16 / .05), 0 14px 32px -22px rgb(94 68 16 / .45);
   --shadow-up: 0 2px 4px rgb(94 68 16 / .06), 0 22px 40px -22px rgb(94 68 16 / .6);
   --wrap: 1180px;
+  --site: 1440px;            /* breiter werden auch die großen Bilder nicht */
+  --edge: #000;              /* Außenkante der Bilder: am Bildschirmrand hart … */
   --pad: clamp(20px, 4vw, 40px);
   --header-h: 92px;
   --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
@@ -48,6 +50,7 @@
   color-scheme: only light;
 }
 @media (max-width: 1180px) { :root { --header-h: 72px; } }
+@media (min-width: 1441px) { :root { --edge: transparent; } } /* … darüber weich */
 @media (max-width: 560px) { :root { --r: 26px; } }
 
 /* ---------- Grundlagen ---------- */
@@ -141,7 +144,7 @@ main { display: block; outline: none; overflow-x: clip; }
 @media (max-width: 860px) { .aside { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- Seitenkopf: das Bild läuft in den Text aus ---------- */
-.head { position: relative; }
+.head { position: relative; width: 100%; max-width: var(--site); margin-inline: auto; }
 .head__text { width: 100%; max-width: calc(var(--wrap) + 2 * var(--pad)); margin-inline: auto; padding: clamp(40px, 6vw, 80px) var(--pad) clamp(24px, 4vw, 48px); }
 .head__text > * { max-width: 560px; }
 .lead { margin-top: 22px; font-size: 1.1875rem; line-height: 1.55; color: var(--ink-2); }
@@ -153,7 +156,7 @@ main { display: block; outline: none; overflow-x: clip; }
   -webkit-mask-composite: source-in;
   mask-image: linear-gradient(90deg, transparent 1%, rgb(0 0 0 / .22) 16%, #000 48%), linear-gradient(0deg, transparent, #000 26%);
   mask-composite: intersect; }
-.head__media img { width: 100%; height: 100%; object-fit: cover; }
+.head__media img { width: 100%; height: 100%; object-fit: cover; -webkit-mask: linear-gradient(270deg, var(--edge), #000 7%) no-repeat; mask: linear-gradient(270deg, var(--edge), #000 7%) no-repeat; }
 .swarm { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; padding: 14px 14px 14px 28px; width: fit-content; border-radius: 48px; background: rgb(255 255 255 / .92); box-shadow: var(--shadow); }
 .swarm p { flex: 1 1 180px; line-height: 1.45; }
 .swarm b { display: block; }
@@ -169,19 +172,18 @@ main { display: block; outline: none; overflow-x: clip; }
 .head--art { background: var(--ground); }
 .head--art .head__media { width: min(64%, 50% + 150px); mix-blend-mode: multiply;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%), linear-gradient(0deg, transparent, #000 4%); mask-image: linear-gradient(90deg, transparent, #000 4%), linear-gradient(0deg, transparent, #000 4%); }
-.head--art .head__media img { background: none !important; object-fit: contain; filter: brightness(1.07); }
+.head--art .head__media img { -webkit-mask: none; mask: none; background: none !important; object-fit: contain; filter: brightness(1.07); }
 @media (min-width: 861px) and (max-width: 1080px) { .head--art .head__media { width: 54%; } }
 @media (max-width: 860px) { .head--art .head__media { width: 100%; aspect-ratio: 5 / 3; margin-top: 12px; } .head--art.head--image .head__text { margin-top: 0; } }
 @media (max-width: 460px) { .swarm { width: auto; padding: 22px; border-radius: var(--r); } .swarm p { flex-basis: 100%; } .swarm .btn { width: 100%; } }
 
 /* ---------- Bild und Text: Bild blendet zum Text hin aus ---------- */
-.split { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
-.split__media { align-self: stretch; min-height: clamp(400px, 42vw, 580px); position: relative; margin-right: -14%;
-  -webkit-mask-image: linear-gradient(270deg, transparent 1%, #000 52%), linear-gradient(180deg, transparent, #000 20%, #000 80%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(270deg, transparent 1%, #000 52%), linear-gradient(180deg, transparent, #000 20%, #000 80%, transparent);
-  mask-composite: intersect; }
-.split__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.split { position: relative; width: 100%; max-width: var(--site); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+/* Oben/unten blendet der Rahmen aus, zu den Seiten das Bild selbst */
+.split__media { align-self: stretch; min-height: clamp(400px, 42vw, 580px); position: relative; margin-right: calc(-1 * clamp(12px, 3.6vw, 52px));
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(180deg, transparent, #000 9%, #000 91%, transparent); }
+.split__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  -webkit-mask: linear-gradient(90deg, var(--edge), #000 7%, #000 76%, transparent 99%) no-repeat; mask: linear-gradient(90deg, var(--edge), #000 7%, #000 76%, transparent 99%) no-repeat; }
 .split__text { position: relative; max-width: calc(var(--wrap) / 2 + var(--pad)); padding: clamp(40px, 6vw, 72px) var(--pad) clamp(40px, 6vw, 72px) clamp(24px, 5vw, 72px); }
 .split__text h2 + p { margin-top: 18px; }
 .split__text p + p { margin-top: 14px; }
@@ -193,8 +195,9 @@ main { display: block; outline: none; overflow-x: clip; }
 @media (max-width: 860px) {
   .split { grid-template-columns: minmax(0, 1fr); }
   .split__media { min-height: 0; margin: 0; aspect-ratio: 5 / 4; width: 100%; max-height: 480px;
-    -webkit-mask-image: linear-gradient(180deg, transparent, #000 22%, #000 64%, transparent); mask-image: linear-gradient(180deg, transparent, #000 22%, #000 64%, transparent); -webkit-mask-composite: source-over; mask-composite: add; }
-  .split__text { max-width: none; margin-top: -28px; padding: 0 var(--pad) 32px; }
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 10%, #000 80%, transparent); mask-image: linear-gradient(180deg, transparent, #000 10%, #000 80%, transparent); }
+  .split__media img { -webkit-mask: none; mask: none; }
+  .split__text { max-width: none; margin-top: 6px; padding: 0 var(--pad) 32px; }
 }
 
 /* ---------- Bogenbild ---------- */
