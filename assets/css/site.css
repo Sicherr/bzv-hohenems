@@ -155,9 +155,6 @@ main { display: block; outline: none; overflow-x: clip; }
   mask-image: linear-gradient(90deg, transparent 1%, rgb(0 0 0 / .22) 16%, #000 48%), linear-gradient(0deg, transparent, #000 26%);
   mask-composite: intersect; }
 .head__media img { width: 100%; height: 100%; object-fit: cover; }
-.swarm { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; padding: 14px 14px 14px 28px; width: fit-content; border-radius: 48px; background: rgb(255 255 255 / .92); box-shadow: var(--shadow); }
-.swarm p { flex: 1 1 180px; line-height: 1.45; }
-.swarm b { display: block; }
 @media (max-width: 1080px) and (min-width: 861px) { .head__text > * { max-width: 46vw; } }
 @media (min-width: 861px) { .head--image .lead { max-width: min(25em, 34vw); } }
 @media (max-width: 860px) {
@@ -173,7 +170,6 @@ main { display: block; outline: none; overflow-x: clip; }
 .head--art .head__media img { background: none !important; object-fit: contain; filter: brightness(1.07); }
 @media (min-width: 861px) and (max-width: 1080px) { .head--art .head__media { width: 54%; } }
 @media (max-width: 860px) { .head--art .head__media { width: 100%; aspect-ratio: 5 / 3; margin-top: 12px; } .head--art.head--image .head__text { margin-top: 0; } }
-@media (max-width: 460px) { .swarm { width: auto; padding: 22px; border-radius: var(--r); } .swarm p { flex-basis: 100%; } .swarm .btn { width: 100%; } }
 
 /* ---------- Bild und Text: Bild blendet zum Text hin aus ---------- */
 .split { position: relative; width: 100%; max-width: var(--site); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
